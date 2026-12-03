@@ -100,7 +100,7 @@ python run_finetuned.py
 
 ---
 
-## 📊 How The pipeline Works
+## How The pipeline Works
 
 ### **Segmentation (U-Net)**
 - Takes in images as input and output segmentation masks
