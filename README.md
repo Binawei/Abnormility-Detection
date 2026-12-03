@@ -105,7 +105,7 @@ python run_finetuned.py
 ### **Segmentation (U-Net)**
 - Takes in images as input and output segmentation masks
 
-### Reconstruction (CVAE)**
+### Reconstruction (VAE)**
 - Takes Normal images as input and outputs reconstructed images
 
 ### Uncertainties (Error Maps)**
