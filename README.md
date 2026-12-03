@@ -6,7 +6,7 @@ This project implements an end-to-end pipeline for detecting abnormalities in me
 
 ## 🎯 Project Overview
 
-The pipeline combines three complementary approaches to detect abnormalities:
+The pipeline combines the follwing approaches:
 
 1. **U-Net Segmentation** → Segments tissue types
 2. **CVAE Reconstruction** → Learns normal tissue patterns via reconstruction
@@ -41,9 +41,6 @@ Train the U-Net model to segment tissue types.
 ```bash
 cd segmentation
 
-# Preprocess NIfTI to PNG
-python preprocess.py
-
 # Train U-Net
 python training.py
 ```
@@ -57,9 +54,6 @@ Train the CVAE model on normal tissue patterns.
 
 ```bash
 cd ../reconstruction
-
-# Preprocess NIfTI to PNG
-python data_prep.py
 
 # Train CVAE
 python training.py
@@ -93,31 +87,10 @@ python step3_aggregate_seg_maps.py
 
 ---
 
-### **Step 4: Thresholding (Three try the three aproaches, recommends finetuned approach)**
+### **Step 4: Thresholding**
 
-**Prerequisites:** Manual annotation of 8 cases in 3D Slicer
+**Prerequisites:** Manual annotations
 
-#### **Option A: Aggregated Uses combined aggregation using Max**
-```bash
-cd ../thresholding/aggregated
-
-# Edit config.py to set annotation paths
-python run_aggregated.py
-```
-
-**Parameters Learned:** 2 (threshold_img, threshold_seg)
-
----
-
-#### **Option B: Separated Uses different segmented regions**
-```bash
-cd ../separated
-
-# Edit config.py to set annotation paths
-python run_separated.py
-```
-
-#### **Option C: Fine tuned**
 ```bash
 cd ../finetuned
 
@@ -132,32 +105,17 @@ python run_finetuned.py
 ## 📊 How The Three Workflows Work Together
 
 ### **Workflow 1: Segmentation (U-Net)**
-- **Input:** Ultrasound images
-- **Output:** Tissue segmentation masks
-- **Purpose:** Provides anatomical context
+- Takes in images as input and output segmentation masks
 
 ### **Workflow 2: Reconstruction (CVAE)**
-- **Input:** Normal ultrasound images
-- **Output:** Trained VAE model that reconstructs normal patterns
-- **Purpose:** Learns what "normal" tissue looks like
+- Takes Normal images as input and outputs reconstructed images
 
 ### **Workflow 3: Uncertainties (Error Maps)**
 - **Inputs:** 
-  - Trained U-Net model (from Workflow 1)
-  - Trained CVAE model (from Workflow 2)
-  - New images (normal + abnormal)
-- **Process:**
-  1. CVAE tries to reconstruct images → generates **reconstruction errors**
-  2. U-Net segments images → generates **segmentation uncertainties**
-  3. Combines/aggregates these error maps
-- **Output:** Per-pixel error maps indicating abnormality likelihood
+  - Trained U-Net model, reconstruction model and new images and outputs error maps indicating possibility of abnormality.
 
 ### **Workflow 4: Thresholding (Optimization)**
-- **Inputs:**
-  - Error maps (from Workflow 3)
-  - Human annotations (8 cases)
-- **Process:** Learns optimal thresholds to combine error maps
-- **Output:** Final abnormality detection masks
+- Takes the Error maps and manual annotations as input, and output the final abnormality detection masks
 
 
 
