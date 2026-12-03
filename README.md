@@ -1,6 +1,6 @@
 # Abnormality Detection Using Few-Shot Learning
 
-This project implements an end-to-end pipeline for detecting abnormalities in medical images using a combination of deep learning approaches: **Segmentation**, **Reconstruction**, **Uncertainty Estimation**, and **Threshold Optimization**.
+This project implements an end-to-end pipeline for detecting abnormalities in medical images using deep learning.
 
 ---
 
