@@ -1,0 +1,227 @@
+# ============================================================================
+# Abnormality Detection Pipeline - .gitignore
+# ============================================================================
+
+# ============================================================================
+# Data Files (NEVER commit patient data or large datasets)
+# ============================================================================
+
+# Raw data directories
+data/
+png_data/
+nifti_data/
+ssl_tvus_milan_images/
+
+# Image files
+*.nii
+*.nii.gz
+*.png
+*.jpg
+*.jpeg
+*.dcm
+*.dicom
+
+# Mask and annotation files
+masks/
+annotations/
+segmentations/
+
+# Error maps and uncertainty outputs
+error_maps/
+uncertainty_maps/
+uncertainty_images/
+image_error_maps/
+nifti_volumes_for_slicer/
+
+# ============================================================================
+# Model Files (Large trained models)
+# ============================================================================
+
+# Model checkpoints
+models/
+checkpoints/
+*.pth
+*.pt
+*.h5
+*.ckpt
+*.weights
+
+# Keep placeholder files
+!models/.gitkeep
+!checkpoints/.gitkeep
+
+# ============================================================================
+# Results and Outputs
+# ============================================================================
+
+# Results directories
+results/
+plots/
+figures/
+figure_assets/
+predictions/
+visualizations/
+
+# Logs
+logs/
+*.log
+wandb/
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.venv_cvae/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# pyenv
+.python-version
+
+# Environments
+.env
+.venv
+
+# ============================================================================
+# IDE and Editor Files
+# ============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# Operating System Files
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================================================================
+# Temporary Files
+# ============================================================================
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~.nib
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# ============================================================================
+# Project-Specific
+# ============================================================================
+
+# Optimization results
+optimization/
+phase2_aggregated/results/
+phase2b_separated/results/
+V9/results/
+V10/results/
+
+# Specific result directories
+thresholding/*/results/
+thresholding/*/predictions/
+
+# Config backups
+config.py.bak
+*_backup.py
+
+
+# Keep example configs (if you create them)
+!config.example.py
+
+# Keep gitkeep files to preserve empty directories
+!.gitkeep
+!**/.gitkeep
+GIT_SETUP.md
