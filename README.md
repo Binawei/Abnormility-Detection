@@ -102,15 +102,14 @@ python run_finetuned.py
 
 ## How The pipeline Works
 
-### **Segmentation (U-Net)**
+### Segmentation (U-Net)
 - Takes in images as input and output segmentation masks
 
-### Reconstruction (VAE)**
+### Reconstruction (VAE)
 - Takes Normal images as input and outputs reconstructed images
 
-### Uncertainties (Error Maps)**
-- **Inputs:** 
-  - Trained U-Net model, reconstruction model and new images and outputs error maps indicating possibility of abnormality.
+### Uncertainties (Error Maps)
+- Takes the trained U-Net model, reconstruction model and images as inputs and outputs error maps that shows the possibility of abnormality.
 
 ### **Thresholding**
 - Takes the Error maps and manual annotations as input, and output the final abnormality detection masks
