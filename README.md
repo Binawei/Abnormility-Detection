@@ -24,9 +24,9 @@ abnormality detection/
 ├── reconstruction/            # CVAE for learning normal patterns
 ├── uncertainties/             # Generate error maps (bridges reconstruction → thresholding)
 └── thresholding/             # Optimize thresholds for abnormality detection
-    ├── aggregated/           # Approach 1: Aggregated uncertainty (simpler)
-    ├── separated/            # Approach 2: Per-tissue thresholds (detailed)
-    └── finetuned/            # Approach 3: Fine-tuned VAE (advanced)
+    ├── aggregated/           # Approach 1: Aggregated uncertainty
+    ├── separated/            # Approach 2: Per-tissue thresholds
+    └── finetuned/            # Approach 3: Fine-tuned VAE
 ```
 
 
