@@ -20,11 +20,11 @@ The pipeline combines the follwing approaches:
 ```
 abnormality detection/
 │
-├── segmentation/              # U-Net for tissue segmentation
-├── reconstruction/            # CVAE for learning normal patterns
-├── uncertainties/             # Generate error maps (bridges reconstruction → thresholding)
-└── thresholding/             # Optimize thresholds for abnormality detection
-    └── finetuned/            # Approach 3: Fine-tuned VAE
+├── segmentation/              
+├── reconstruction/            
+├── uncertainties/            
+└── thresholding/  
+    └── finetuned/ 
 ```
 
 
