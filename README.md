@@ -59,7 +59,7 @@ abnormality detection/
 
 
 
-## 🏃 Quick Start
+##  Quick Start
 ### **Step 1: Generate Uncertainties**
 Generate error maps using the pre-trained models.
 
