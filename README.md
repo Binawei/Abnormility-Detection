@@ -4,9 +4,35 @@ This project implements an end-to-end pipeline for detecting abnormalities in me
 
 ---
 
+## 🚀 Quick Setup
+
+### Requirements
+- **Python:** 3.8 or higher
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Binawei/Abnormility-Detection.git
+cd Abnormility-Detection
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### Pre-trained Models
+Pre-trained model weights are available in the `model_weights/` directory:
+- `unet_segmentation.pth` - U-Net segmentation model
+- `cvae_reconstruction.pth` - CVAE reconstruction model
+
+---
+
 ## 🎯 Project Overview
 
-The pipeline combines the follwing approaches:
+The pipeline combines three complementary approaches to detect abnormalities:
 
 1. **U-Net Segmentation** → Segments tissue types
 2. **CVAE Reconstruction** → Learns normal tissue patterns via reconstruction
@@ -20,52 +46,25 @@ The pipeline combines the follwing approaches:
 ```
 abnormality detection/
 │
-├── segmentation/              
-├── reconstruction/            
-├── uncertainties/            
-└── thresholding/  
-    └── finetuned/ 
+├── segmentation/              # U-Net for tissue segmentation
+├── reconstruction/            # CVAE for learning normal patterns
+├── uncertainties/             # Generate error maps (bridges reconstruction → thresholding)
+└── thresholding/             # Optimize thresholds for abnormality detection
+    ├── aggregated/           # Approach 1: Aggregated uncertainty (simpler)
+    ├── separated/            # Approach 2: Per-tissue thresholds (detailed)
+    └── finetuned/            # Approach 3: Fine-tuned VAE (advanced)
 ```
 
 
 
 
 
-##  Pipeline Execution
-
-### **Step 1: Segmentation (Run Once)**
-Train the U-Net model to segment tissue types.
-
-```bash
-cd segmentation
-
-# Train U-Net
-python training.py
-```
-
-**Output:** `models/best_model.pth`
-
----
-
-### **Step 2: Reconstruction (Run Once)**
-Train the CVAE model on normal tissue patterns.
+## 🏃 Quick Start
+### **Step 1: Generate Uncertainties**
+Generate error maps using the pre-trained models.
 
 ```bash
-cd ../reconstruction
-
-# Train CVAE
-python training.py
-```
-
-**Output:** `checkpoints/V7/best_model.pth`
-
----
-
-### **Step 3: Uncertainties (Run Once per Trained Model)**
-Generate error maps from both models.
-
-```bash
-cd ../uncertainties
+cd uncertainties
 
 # Step 1: Generate image reconstruction errors from CVAE
 python step1_generate_image_errors.py
@@ -77,45 +76,27 @@ python step2_generate_seg_uncertainties.py
 python step3_aggregate_seg_maps.py
 ```
 
-**Output:**
-- `error_maps/*/image_errors/*.npy`
-- `error_maps/*/seg_uncertainties/*.npy`
-- `error_maps/*/seg_errors_aggregated/*.npy`
-- `error_maps/*/seg_errors_{muscle|endometrium|midline}/*.npy`
+**Output:** Error maps in `error_maps/*/`
 
 ---
 
-### **Step 4: Thresholding**
+### **Step 2: Optimize Thresholds**
 
-**Prerequisites:** Manual annotations
+**Prerequisites:** Few Manual annotations
 
 ```bash
-cd ../finetuned
+cd ../thresholding/finetuned
 
-# Edit config.py to set annotation paths
+# Edit config.py to set your annotation paths and case names
 python run_finetuned.py
 ```
 
-**Parameters Learned:** 4 thresholds + fine-tuned VAE weights
+**Output:** Optimized thresholds and final abnormality detection results
 
 ---
 
-## How The pipeline Works
+## 📄 License
 
-### Segmentation (U-Net)
-- Takes in images as input and output segmentation masks
-
-### Reconstruction (VAE)
-- Takes Normal images as input and outputs reconstructed images
-
-### Uncertainties (Error Maps)
-- Takes the trained U-Net model, reconstruction model and images as inputs and outputs error maps that shows the possibility of abnormality.
-
-### **Thresholding**
-- Takes the Error maps and manual annotations as input, and output the final abnormality detection masks
-
-
-
-
-
+---
+`
 

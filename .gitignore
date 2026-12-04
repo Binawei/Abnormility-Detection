@@ -224,4 +224,3 @@ config.py.bak
 # Keep gitkeep files to preserve empty directories
 !.gitkeep
 !**/.gitkeep
-GIT_SETUP.md

@@ -1,5 +1,5 @@
 """
-V10 VAE Fine-tuner.
+VVAE Fine-tuner.
 Loads the pretrained V7 VAE and fine-tunes it on annotated abnormal cases.
 
 Fine-tuning loss:

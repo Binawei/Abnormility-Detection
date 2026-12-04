@@ -1,5 +1,5 @@
 """
-V10 Configuration: Unfrozen VAE Fine-tuning
+Configuration:
 Fine-tunes the V7 VAE on annotated cases with annotation supervision,
 then learns thresholds on the resulting error maps.
 """

@@ -1,10 +1,10 @@
 """
-Finetuned VAE Master Script — VAE Fine-tuning with Separated Tissue Thresholds
+VAE Fine-tuning with Separated Tissue Thresholds
 Run: python run_finetuned.py
 
 Pipeline:
   1. Load annotated training and validation cases
-  2. Fine-tune VAE with segmentation guidance loss (unfrozen weights)
+  2. Fine-tune VAE with segmentation guidance loss
   3. Compute new image error maps using fine-tuned VAE
   4. Learn per-tissue thresholds via gradient descent
   5. Evaluate and visualize
@@ -69,7 +69,7 @@ def main():
     # STEP 3: Compute new image error maps
     # -------------------------------------------------------------------------
     print("\n" + "="*80)
-    print("STEP 3: COMPUTING IMAGE ERROR MAPS (fine-tuned VAE)")
+    print("STEP 3: COMPUTING IMAGE ERROR MAPS")
     print("="*80)
 
     train_tensors = compute_image_error_maps(finetuned_model, train_tensors)

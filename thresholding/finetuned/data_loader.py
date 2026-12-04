@@ -1,5 +1,5 @@
 """
-V10 Data Loader.
+Data Loader.
 Loads images, annotations, and seg uncertainty maps for fine-tuning and threshold optimization.
 """
 
