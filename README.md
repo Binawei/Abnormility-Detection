@@ -4,7 +4,7 @@ This project implements an end-to-end pipeline for detecting abnormalities in me
 
 ---
 
-## 🚀 Quick Setup
+## Setup
 
 ### Requirements
 - **Python:** 3.8 or higher
@@ -30,7 +30,7 @@ Pre-trained model weights are available in the `model_weights/` directory:
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 The pipeline combines three complementary approaches to detect abnormalities:
 
@@ -41,18 +41,18 @@ The pipeline combines three complementary approaches to detect abnormalities:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 abnormality detection/
 │
-├── segmentation/              # U-Net for tissue segmentation
-├── reconstruction/            # CVAE for learning normal patterns
-├── uncertainties/             # Generate error maps (bridges reconstruction → thresholding)
-└── thresholding/             # Optimize thresholds for abnormality detection
-    ├── aggregated/           # Approach 1: Aggregated uncertainty (simpler)
-    ├── separated/            # Approach 2: Per-tissue thresholds (detailed)
-    └── finetuned/            # Approach 3: Fine-tuned VAE (advanced)
+├── segmentation/        
+├── reconstruction/       
+├── uncertainties/            
+└── thresholding/            
+    ├── aggregated/          
+    ├── separated/        
+    └── finetuned/          
 ```
 
 
@@ -95,7 +95,7 @@ python run_finetuned.py
 
 ---
 
-## 📄 License
+##  License
 
 ---
 `
