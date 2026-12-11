@@ -95,8 +95,4 @@ python run_finetuned.py
 
 ---
 
-##  License
-
----
-`
 
